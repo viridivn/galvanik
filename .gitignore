@@ -1,0 +1,97 @@
+# ==============================================================================
+# Galvanik Workspace Gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# System & Editor Files
+# ------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+~*
+.vscode/
+.idea/
+.history/
+**/_notes/
+**/.history/
+
+# ------------------------------------------------------------------------------
+# KiCad (Hardware / Board Design)
+# ------------------------------------------------------------------------------
+# Official KiCad templates recommend ignoring the following files:
+
+# Backup files and folders
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.sch-bak
+*-backups/
+/board/board-backups/
+
+# Cache, autosave and lock files
+*-cache*
+*-bak
+*-bak*
+_autosave-*
+\#auto_saved_files\#
+\#auto_saved_files#
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+~*.lck
+*.lck
+
+# Local project settings (user layout preferences, visible layers, etc.)
+*.kicad_prl
+
+# Netlist, Autorouter, and Footprint association files (generated outputs)
+*.net
+*.dsn
+*.ses
+*.cmp
+
+# Exported BOM, report, and CAD metadata files
+*.xml
+*.csv
+*.tsv
+*.gbrjob
+
+# KiCad SQLite local connectivity / plugin databases
+# (e.g., local database cache or project-specific local cache)
+/board/database/project.db
+/board/jlcpcb/project.db
+
+# Fabrication & Gerber Output folders
+# (Keep source designs tracked; generate these as needed)
+/board/gerber/
+/board/jlcpcb/
+/board/pcba/
+
+# ------------------------------------------------------------------------------
+# Firmware / Arduino
+# ------------------------------------------------------------------------------
+# Arduino IDE / CLI build directories
+build/
+build-*/
+build-tmp/
+/firmware/build/
+
+# Compilation artifacts
+*.bin
+*.elf
+*.hex
+*.o
+*.d
+*.a
+*.map
+*.lst
+*.sym
+*.eep
+
+# Debug log files
+debug.txt
+*.log
