@@ -6,7 +6,7 @@
 
 // --- Configuration ---
 #define ENCODER_DEBOUNCE_ENABLED 0 // Enable if using board revision prior to v1.1
-#define DEBUG_LOGGING_ENABLED    0
+#define DEBUG_LOGGING_ENABLED    1
 
 #if DEBUG_LOGGING_ENABLED
   #define DEBUG_PRINT(x)   Serial.print(x)
@@ -103,12 +103,6 @@ void isr_encoder_ul() {
     }
     if (target_UL_int < 1) target_UL_int = 1;
     if (target_UL_int > 200) target_UL_int = 200;
-    DEBUG_PRINT("ENC_UL: CLK=");
-    DEBUG_PRINT(clk);
-    DEBUG_PRINT(", DT=");
-    DEBUG_PRINT(dt);
-    DEBUG_PRINT(" -> Target UL: ");
-    DEBUG_PRINTLN(target_UL_int);
     last_enc_ul_micros = current_micros;
 #if ENCODER_DEBOUNCE_ENABLED
   }
@@ -130,12 +124,6 @@ void isr_encoder_current() {
     }
     if (target_current_deci_mA < 1) target_current_deci_mA = 1;
     if (target_current_deci_mA > 20) target_current_deci_mA = 20;
-    DEBUG_PRINT("ENC_CUR: CLK=");
-    DEBUG_PRINT(clk);
-    DEBUG_PRINT(", DT=");
-    DEBUG_PRINT(dt);
-    DEBUG_PRINT(" -> Target Current: ");
-    DEBUG_PRINTLN(target_current_deci_mA);
     last_enc_cur_micros = current_micros;
 #if ENCODER_DEBOUNCE_ENABLED
   }
